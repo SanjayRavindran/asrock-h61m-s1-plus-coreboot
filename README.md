@@ -226,3 +226,10 @@ COREBOOT_DIR="$PWD/coreboot" RELEASE_TAG="v26.11.6" bash scripts/build_all_roms.
 ├── BLOBS.md                                # Blob provenance, SHA-256 hashes, & 124 KiB minimal-ME layout notes
 └── README.md                               # Project overview & software-to-hardware connection map
 ```
+
+### Feature Parity Additions (Cross-Board Sync)
+Aligned with the ASUS Z97-A, ASUS P8C WS, and Supermicro X9SCM-F Coreboot ports:
+- **EDK2 Boot Menu & Timer Parity**: Added 30s idle-timeout `BdsSetConsoleMode (FALSE)` cleanup to `patches/0002-edk2-delete-key-usb-boot-menu.patch`, enabled `CONFIG_EDK2_USE_LAPIC_TIMER=y` + `PcdFSBClock=100000000`, `CONFIG_EDK2_PS2_SUPPORT=y`, and `# CONFIG_EDK2_FULL_SCREEN_SETUP is not set`.
+- **UEFI Shell**: Enabled `CONFIG_EDK2_HAVE_EFI_SHELL=y` on the `8 MiB` variants and `4 MiB minimal-me` (`4 MiB stock-me` remains shell-free to preserve its `53 KiB` CBFS margin).
+- **Platform & Diagnostics Parity**: Added `CONFIG_TIMESTAMPS_ON_CONSOLE=y`, `CONFIG_CONSOLE_CBMEM_BUFFER_SIZE=0x40000`, `CONFIG_CMOS_POST=y` (`0x70`), `CONFIG_ENABLE_VMX=y`, and `CONFIG_BOOTMEDIA_LOCK_NONE=y`.
+- **CI Workflow Parity**: Updated `.github/workflows/quarterly-release.yml` to `actions/checkout@v7`, `upload-artifact@v7`, `download-artifact@v8`, and bi-monthly `1st/15th` Coreboot stable-tag polling.
